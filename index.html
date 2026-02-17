@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Антистресс</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #1f2937, #111827);
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #60a5fa, #3b82f6);
+    animation: breathe 6s infinite ease-in-out;
+}
+
+.text {
+    margin-top: 40px;
+    font-size: 24px;
+    opacity: 0.8;
+}
+
+@keyframes breathe {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="circle"></div>
+<div class="text" id="breathText">Вдох</div>
+
+<script>
+let text = document.getElementById("breathText");
+
+setInterval(() => {
+    text.textContent = text.textContent === "Вдох" ? "Выдох" : "Вдох";
+}, 3000);
+</script>
+
+</body>
+</html>
+
